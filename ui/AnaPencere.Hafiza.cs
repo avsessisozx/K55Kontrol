@@ -49,7 +49,7 @@ namespace K55Kontrol
 
             HafizaParlaklikCubugu.ValueChanged += delegate
             {
-                HafizaParlaklikDegeri.Text = "%" + (int)HafizaParlaklikCubugu.Value;
+                HafizaParlaklikDegeri.Text = L.Yuzde((int)HafizaParlaklikCubugu.Value);
                 if (yukleniyor) return;
                 Hafiza.Parlaklik = (int)Math.Round(HafizaParlaklikCubugu.Value);
                 Ana.Degisti();
@@ -66,7 +66,7 @@ namespace K55Kontrol
                 DonanimAydinlatmasi d = DonanimAydinlatmasi.ProfildenOlustur(Ana.EtkinProfil);
                 if (d == null)
                 {
-                    HafizaDurumuYaz("Etkin profil “Klavyenin kendi modu” kullanıyor; doldurulacak bir ayar yok.", "IkincilMetin");
+                    HafizaDurumuYaz(L.T("Etkin profil “Klavyenin kendi modu” kullanıyor; doldurulacak bir ayar yok.", "The active profile uses “Keyboard's own mode”; there is nothing to copy."), "IkincilMetin");
                     return;
                 }
                 Ayar.Hafiza = d;
@@ -79,24 +79,24 @@ namespace K55Kontrol
                 DonanimAydinlatmasi d = Ayar.HafizaOtomatik ? DonanimAydinlatmasi.ProfildenOlustur(Ayar.SeciliProfil) : Hafiza;
                 if (d == null)
                 {
-                    HafizaDurumuYaz("Seçili profil “Klavyenin kendi modu” kullanıyor; hafıza olduğu gibi bırakıldı.", "IkincilMetin");
+                    HafizaDurumuYaz(L.T("Seçili profil “Klavyenin kendi modu” kullanıyor; hafıza olduğu gibi bırakıldı.", "The selected profile uses “Keyboard's own mode”; memory was left unchanged."), "IkincilMetin");
                     return;
                 }
                 HafizaKaydetDugmesi.IsEnabled = false;
-                HafizaDurumuYaz("Klavyeye yazılıyor…", "IkincilMetin");
+                HafizaDurumuYaz(L.T("Klavyeye yazılıyor…", "Writing to keyboard…"), "IkincilMetin");
                 Ana.HafizayaYaz(d, true);
             };
             HafizaGosterDugmesi.Click += delegate
             {
                 Ana.Motor.DonanimOnizle(TimeSpan.FromSeconds(5));
-                HafizaDurumuYaz("Klavye 5 saniye boyunca hafızadaki aydınlatmayı gösteriyor.", "IkincilMetin");
+                HafizaDurumuYaz(L.T("Klavye 5 saniye boyunca hafızadaki aydınlatmayı gösteriyor.", "The keyboard shows its stored lighting for 5 seconds."), "IkincilMetin");
             };
 
             Ana.HafizaYazildi += hata =>
             {
                 HafizaKaydetDugmesi.IsEnabled = true;
-                if (hata == null) HafizaDurumuYaz("✓ Klavyeye kaydedildi (" + DateTime.Now.ToString("HH:mm") + ").", "Basari");
-                else HafizaDurumuYaz("Kaydedilemedi: " + hata, "Tehlike");
+                if (hata == null) HafizaDurumuYaz(L.T("✓ Klavyeye kaydedildi (", "✓ Saved to keyboard (") + DateTime.Now.ToString("HH:mm") + ").", "Basari");
+                else HafizaDurumuYaz(L.T("Kaydedilemedi: ", "Could not save: ") + hata, "Tehlike");
                 if (SayfaHafiza.IsVisible) HafizaOzetiniYaz();
             };
         }
@@ -130,12 +130,12 @@ namespace K55Kontrol
                 Profil p = Ayar.SeciliProfil;
                 DonanimAydinlatmasi d = DonanimAydinlatmasi.ProfildenOlustur(p);
                 HafizaOtomatikOzet.Text = d == null
-                    ? "Seçili profil “" + p.Ad + "” klavyenin kendi modunu kullanıyor; hafıza değiştirilmez."
-                    : "Kaydedilecek: “" + p.Ad + "” profili → " + d.Ozet();
+                    ? L.T("Seçili profil “", "Selected profile “") + p.Ad + L.T("” klavyenin kendi modunu kullanıyor; hafıza değiştirilmez.", "” uses the keyboard's own mode; memory is not changed.")
+                    : L.T("Kaydedilecek: “", "Will save: “") + p.Ad + L.T("” profili → ", "” profile → ") + d.Ozet();
             }
             else
             {
-                HafizaOtomatikOzet.Text = "Otomatik kayıt kapalı. Kaydedilecek ayar: " + Hafiza.Ozet();
+                HafizaOtomatikOzet.Text = L.T("Otomatik kayıt kapalı. Kaydedilecek ayar: ", "Auto-save is off. Setting to save: ") + Hafiza.Ozet();
             }
         }
 
@@ -166,7 +166,7 @@ namespace K55Kontrol
                 HafizaRenkHedefi.Visibility = ikiRenk ? Visibility.Visible : Visibility.Collapsed;
                 HafizaRenkAlani.Visibility = tekRenk || ikiRenk ? Visibility.Visible : Visibility.Collapsed;
                 bool ikinci = ikiRenk && HafizaRenk2Secimi.IsChecked == true;
-                HafizaRenkBasligi.Text = d.Efekt == DonanimEfekti.Suluboya ? "ARKA PLAN RENGİ" : ikiRenk ? (ikinci ? "2. RENK" : "1. RENK") : "RENK";
+                HafizaRenkBasligi.Text = d.Efekt == DonanimEfekti.Suluboya ? L.T("ARKA PLAN RENGİ", "BACKGROUND COLOR") : ikiRenk ? (ikinci ? L.T("2. RENK", "COLOR 2") : L.T("1. RENK", "COLOR 1")) : L.T("RENK", "COLOR");
                 HafizaRenkSecici.Renk = ikinci ? d.Renk2 : d.Renk1;
 
                 HafizaHizAlani.Visibility = DonanimAydinlatmasi.HiziVar(d.Efekt) ? Visibility.Visible : Visibility.Collapsed;
@@ -181,7 +181,7 @@ namespace K55Kontrol
                 HafizaAsagi.IsChecked = d.Yon == DonanimYonu.Asagi;
 
                 HafizaParlaklikCubugu.Value = d.Parlaklik;
-                HafizaParlaklikDegeri.Text = "%" + d.Parlaklik;
+                HafizaParlaklikDegeri.Text = L.Yuzde(d.Parlaklik);
             }
             finally { yukleniyor = false; }
         }

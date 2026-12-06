@@ -53,7 +53,7 @@ namespace K55Kontrol
 
         private void Varsayilanlar()
         {
-            Ad = "Yeni profil";
+            Ad = L.T("Yeni profil", "New profile");
             Mod = Mod.Sabit;
             AnaRenk = new Renk(255, 0, 0);
             BolgeRenkleri = new[]
@@ -325,16 +325,16 @@ namespace K55Kontrol
         private static Ayarlar Varsayilan()
         {
             Ayarlar a = new Ayarlar();
-            a.Profiller.Add(new Profil { Ad = "Varsayılan", Mod = Mod.Sabit, AnaRenk = new Renk(255, 0, 0) });
+            a.Profiller.Add(new Profil { Ad = L.T("Varsayılan", "Default"), Mod = Mod.Sabit, AnaRenk = new Renk(255, 0, 0) });
             a.Profiller.Add(new Profil
             {
-                Ad = "Oyun",
+                Ad = L.T("Oyun", "Gaming"),
                 Mod = Mod.GokkusagiDalgasi,
                 Hiz = 6,
                 Uygulamalar = new List<string> { "cs2" }
             });
-            a.Profiller.Add(new Profil { Ad = "Gece", Mod = Mod.Sabit, AnaRenk = new Renk(255, 120, 30), Parlaklik = 25 });
-            a.SeciliProfilAdi = "Varsayılan";
+            a.Profiller.Add(new Profil { Ad = L.T("Gece", "Night"), Mod = Mod.Sabit, AnaRenk = new Renk(255, 120, 30), Parlaklik = 25 });
+            a.SeciliProfilAdi = L.T("Varsayılan", "Default");
             return a;
         }
 

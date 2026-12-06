@@ -113,10 +113,10 @@ namespace K55Kontrol
             if (Efekt == DonanimEfekti.Sabit || Efekt == DonanimEfekti.Suluboya)
                 parcalar.Add(Renk1.Hex);
             else if (RenkSecimliMi(Efekt))
-                parcalar.Add(RastgeleRenkler ? "rastgele renkler" : Renk1.Hex + " / " + Renk2.Hex);
+                parcalar.Add(RastgeleRenkler ? L.T("rastgele renkler", "random colors") : Renk1.Hex + " / " + Renk2.Hex);
             if (HiziVar(Efekt))
-                parcalar.Add(Hiz == DonanimHizi.Yavas ? "yavaş" : Hiz == DonanimHizi.Hizli ? "hızlı" : "orta hız");
-            if (Parlaklik < 100) parcalar.Add("%" + Parlaklik);
+                parcalar.Add(Hiz == DonanimHizi.Yavas ? L.T("yavaş", "slow") : Hiz == DonanimHizi.Hizli ? L.T("hızlı", "fast") : L.T("orta hız", "medium speed"));
+            if (Parlaklik < 100) parcalar.Add(L.Yuzde(Parlaklik));
             return string.Join(" · ", parcalar);
         }
 
@@ -137,14 +137,14 @@ namespace K55Kontrol
         {
             switch (e)
             {
-                case DonanimEfekti.GokkusagiDalgasi: return "Gökkuşağı dalgası";
-                case DonanimEfekti.RenkNabzi: return "Renk nabzı";
-                case DonanimEfekti.RenkKaymasi: return "Renk kayması";
-                case DonanimEfekti.RenkDalgasi: return "Renk dalgası";
-                case DonanimEfekti.TusaTepki: return "Tuşa tepki";
-                case DonanimEfekti.Vizor: return "Vizör";
-                case DonanimEfekti.Suluboya: return "Suluboya";
-                default: return "Sabit renk";
+                case DonanimEfekti.GokkusagiDalgasi: return L.T("Gökkuşağı dalgası", "Rainbow wave");
+                case DonanimEfekti.RenkNabzi: return L.T("Renk nabzı", "Color pulse");
+                case DonanimEfekti.RenkKaymasi: return L.T("Renk kayması", "Color shift");
+                case DonanimEfekti.RenkDalgasi: return L.T("Renk dalgası", "Color wave");
+                case DonanimEfekti.TusaTepki: return L.T("Tuşa tepki", "Reactive typing");
+                case DonanimEfekti.Vizor: return L.T("Vizör", "Visor");
+                case DonanimEfekti.Suluboya: return L.T("Suluboya", "Watercolor");
+                default: return L.T("Sabit renk", "Static color");
             }
         }
 

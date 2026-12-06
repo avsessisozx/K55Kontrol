@@ -28,13 +28,13 @@ namespace K55Kontrol
         {
             switch (t)
             {
-                case GTuru.TusKombinasyonu: return "Tuş kombinasyonu gönder";
-                case GTuru.Metin: return "Metin yaz";
-                case GTuru.Program: return "Program ya da web sitesi aç";
-                case GTuru.Medya: return "Medya kontrolü";
-                case GTuru.UygulamaEylemi: return "K55 Kontrol eylemi";
-                case GTuru.Makro: return "Kaydedilmiş makro";
-                default: return "Hiçbir şey yapma";
+                case GTuru.TusKombinasyonu: return L.T("Tuş kombinasyonu gönder", "Send key combination");
+                case GTuru.Metin: return L.T("Metin yaz", "Type text");
+                case GTuru.Program: return L.T("Program ya da web sitesi aç", "Open program or website");
+                case GTuru.Medya: return L.T("Medya kontrolü", "Media control");
+                case GTuru.UygulamaEylemi: return L.T("K55 Kontrol eylemi", "K55 Kontrol action");
+                case GTuru.Makro: return L.T("Kaydedilmiş makro", "Recorded macro");
+                default: return L.T("Hiçbir şey yapma", "Do nothing");
             }
         }
 
@@ -46,7 +46,7 @@ namespace K55Kontrol
         private string KartOzeti(int tus)
         {
             if (gKapsam == null || Ayarlar.OzelAtama(gKapsam, tus) != null) return Ozet(KapsamAtamasi(tus));
-            return "Genel: " + Ozet(Ayar.GAtamaBul(tus));
+            return L.T("Genel: ", "Global: ") + Ozet(Ayar.GAtamaBul(tus));
         }
 
         private void MakrolarSayfasiniKur()
@@ -63,7 +63,7 @@ namespace K55Kontrol
                 };
                 TextBlock ozet = new TextBlock { FontSize = 12, Foreground = (Brush)FindResource("SolukMetin"), TextTrimming = TextTrimming.CharacterEllipsis };
                 StackPanel metinler = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-                metinler.Children.Add(new TextBlock { Text = "G" + n + " tuşu", FontSize = 14, FontWeight = FontWeights.SemiBold });
+                metinler.Children.Add(new TextBlock { Text = "G" + n + L.T(" tuşu", " key"), FontSize = 14, FontWeight = FontWeights.SemiBold });
                 metinler.Children.Add(ozet);
                 DockPanel icerik = new DockPanel();
                 DockPanel.SetDock(rozet, Dock.Left);
@@ -114,7 +114,7 @@ namespace K55Kontrol
             };
             GGozatDugmesi.Click += delegate
             {
-                var d = new Microsoft.Win32.OpenFileDialog { Filter = "Programlar (*.exe)|*.exe|Tüm dosyalar (*.*)|*.*", Title = "Açılacak programı seçin" };
+                var d = new Microsoft.Win32.OpenFileDialog { Filter = L.T("Programlar (*.exe)|*.exe|Tüm dosyalar (*.*)|*.*", "Programs (*.exe)|*.exe|All files (*.*)|*.*"), Title = L.T("Açılacak programı seçin", "Choose a program to open") };
                 if (d.ShowDialog(this) == true) GYolKutusu.Text = d.FileName;
             };
 
@@ -155,18 +155,18 @@ namespace K55Kontrol
             try
             {
                 GKapsamKutusu.Items.Clear();
-                GKapsamKutusu.Items.Add(new ComboBoxItem { Content = "Tüm profiller (genel)" });
+                GKapsamKutusu.Items.Add(new ComboBoxItem { Content = L.T("Tüm profiller (genel)", "All profiles (global)") });
                 foreach (Profil p in Ayar.Profiller)
                 {
                     int ozel = p.GAtamalari.Count;
-                    GKapsamKutusu.Items.Add(new ComboBoxItem { Content = "Profil: " + p.Ad + (ozel > 0 ? "  (" + ozel + " özel)" : ""), Tag = p });
+                    GKapsamKutusu.Items.Add(new ComboBoxItem { Content = L.T("Profil: ", "Profile: ") + p.Ad + (ozel > 0 ? "  (" + ozel + L.T(" özel)", " custom)") : ""), Tag = p });
                 }
                 GKapsamKutusu.SelectedItem = GKapsamKutusu.Items.OfType<ComboBoxItem>().First(o => o.Tag == gKapsam);
             }
             finally { yukleniyor = false; }
             GKapsamNotu.Text = gKapsam == null
-                ? "Bu atamalar, kendine özel ataması olmayan her profilde geçerlidir."
-                : "“" + gKapsam.Ad + "” etkinken (elle seçilince ya da uygulaması açılınca) özel atanan tuşlar genel atamanın yerine geçer.";
+                ? L.T("Bu atamalar, kendine özel ataması olmayan her profilde geçerlidir.", "These assignments apply to every profile without its own assignments.")
+                : "“" + gKapsam.Ad + L.T("” etkinken (elle seçilince ya da uygulaması açılınca) özel atanan tuşlar genel atamanın yerine geçer.", "” is active (selected by hand or its app opens), custom keys replace the global assignment.");
 
             if (gKartlari[seciliG - 1].IsChecked != true) gKartlari[seciliG - 1].IsChecked = true;
             for (int i = 0; i < GTuslari.TusSayisi; i++) GKartiniYaz(i + 1);
@@ -193,14 +193,14 @@ namespace K55Kontrol
             yukleniyor = true;
             try
             {
-                GBaslik.Text = "G" + seciliG + " tuşu" + (gKapsam == null ? "" : " · " + gKapsam.Ad);
+                GBaslik.Text = "G" + seciliG + L.T(" tuşu", " key") + (gKapsam == null ? "" : " · " + gKapsam.Ad);
                 bool ozel = gKapsam != null && Ayarlar.OzelAtama(gKapsam, seciliG) != null;
                 GOzelAnahtari.Visibility = gKapsam == null ? Visibility.Collapsed : Visibility.Visible;
                 GOzelAnahtari.IsChecked = ozel;
-                GOzelBasligi.Text = "Bu profilde farklı bir eylem ata";
+                GOzelBasligi.Text = L.T("Bu profilde farklı bir eylem ata", "Assign a different action in this profile");
                 GOzelNotu.Text = ozel
-                    ? "Kapatırsanız bu profilde de genel atama kullanılır."
-                    : "Şu an genel atama kullanılıyor: " + Ozet(Ayar.GAtamaBul(seciliG));
+                    ? L.T("Kapatırsanız bu profilde de genel atama kullanılır.", "If off, this profile uses the global assignment too.")
+                    : L.T("Şu an genel atama kullanılıyor: ", "Using the global assignment now: ") + Ozet(Ayar.GAtamaBul(seciliG));
                 bool duzenlenebilir = gKapsam == null || ozel;
                 GDuzenleyici.IsEnabled = duzenlenebilir;
                 GDuzenleyici.Opacity = duzenlenebilir ? 1 : 0.55;
@@ -214,7 +214,7 @@ namespace K55Kontrol
                 GPanelMakro.Visibility = a.Tur == GTuru.Makro ? Visibility.Visible : Visibility.Collapsed;
 
                 if (!gKombinasyonYakalaniyor)
-                    GKombinasyonDugmesi.Content = a.Vk == 0 ? "Tuş kombinasyonu seçin" : KisayolMetni(new Kisayol { Tus = a.Vk, Degistirici = a.Degistirici });
+                    GKombinasyonDugmesi.Content = a.Vk == 0 ? L.T("Tuş kombinasyonu seçin", "Choose a key combination") : KisayolMetni(new Kisayol { Tus = a.Vk, Degistirici = a.Degistirici });
                 if (GMetinKutusu.Text != (a.Metin ?? "")) GMetinKutusu.Text = a.Metin ?? "";
                 if (GYolKutusu.Text != (a.Yol ?? "")) GYolKutusu.Text = a.Yol ?? "";
                 GMedyaKutusu.SelectedItem = GMedyaKutusu.Items.OfType<ComboBoxItem>().First(o => (MedyaTusu)o.Tag == a.Medya);
@@ -223,7 +223,7 @@ namespace K55Kontrol
                 foreach (Eylem e in Enum.GetValues(typeof(Eylem)))
                     GEylemKutusu.Items.Add(new ComboBoxItem { Content = App.EylemAdi(e), Tag = GAtama.EylemAnahtari(e) });
                 foreach (Profil p in Ayar.Profiller)
-                    GEylemKutusu.Items.Add(new ComboBoxItem { Content = "Profile geç: " + p.Ad, Tag = GAtama.ProfilAnahtari(p.Ad) });
+                    GEylemKutusu.Items.Add(new ComboBoxItem { Content = L.T("Profile geç: ", "Switch to profile: ") + p.Ad, Tag = GAtama.ProfilAnahtari(p.Ad) });
                 GEylemKutusu.SelectedItem = GEylemKutusu.Items.OfType<ComboBoxItem>()
                     .FirstOrDefault(o => string.Equals((string)o.Tag, a.UygulamaEylemi, StringComparison.CurrentCultureIgnoreCase));
 
@@ -237,26 +237,26 @@ namespace K55Kontrol
             switch (a.Tur)
             {
                 case GTuru.TusKombinasyonu:
-                    return a.Vk == 0 ? "Tuş kombinasyonu (seçilmedi)" : KisayolMetni(new Kisayol { Tus = a.Vk, Degistirici = a.Degistirici });
+                    return a.Vk == 0 ? L.T("Tuş kombinasyonu (seçilmedi)", "Key combination (not set)") : KisayolMetni(new Kisayol { Tus = a.Vk, Degistirici = a.Degistirici });
                 case GTuru.Metin:
                     string m = (a.Metin ?? "").Replace("\r", "").Replace("\n", " ⏎ ");
-                    return m.Length == 0 ? "Metin (boş)" : "Yaz: “" + (m.Length > 28 ? m.Substring(0, 27) + "…" : m) + "”";
+                    return m.Length == 0 ? L.T("Metin (boş)", "Text (empty)") : L.T("Yaz: “", "Type: “") + (m.Length > 28 ? m.Substring(0, 27) + "…" : m) + "”";
                 case GTuru.Program:
-                    if (string.IsNullOrWhiteSpace(a.Yol)) return "Aç: (seçilmedi)";
+                    if (string.IsNullOrWhiteSpace(a.Yol)) return L.T("Aç: (seçilmedi)", "Open: (not set)");
                     string y = a.Yol.Trim();
-                    return "Aç: " + (y.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? y : Path.GetFileName(y));
+                    return L.T("Aç: ", "Open: ") + (y.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? y : Path.GetFileName(y));
                 case GTuru.Medya:
                     return MakroCalistirici.MedyaAdi(a.Medya);
                 case GTuru.UygulamaEylemi:
-                    if (string.IsNullOrEmpty(a.UygulamaEylemi)) return "K55 eylemi (seçilmedi)";
-                    if (a.UygulamaEylemi.StartsWith("profil:")) return "Profile geç: " + a.UygulamaEylemi.Substring(7);
+                    if (string.IsNullOrEmpty(a.UygulamaEylemi)) return L.T("K55 eylemi (seçilmedi)", "K55 action (not set)");
+                    if (a.UygulamaEylemi.StartsWith("profil:")) return L.T("Profile geç: ", "Switch to profile: ") + a.UygulamaEylemi.Substring(7);
                     Eylem e;
                     return Enum.TryParse(a.UygulamaEylemi.Substring(6), out e) ? App.EylemAdi(e) : a.UygulamaEylemi;
                 case GTuru.Makro:
                     int basma = a.Adimlar.Count(x => x.Basili);
-                    return basma == 0 ? "Makro (kaydedilmedi)" : "Makro: " + basma + " tuş basışı";
+                    return basma == 0 ? L.T("Makro (kaydedilmedi)", "Macro (not recorded)") : L.T("Makro: ", "Macro: ") + basma + L.T(" tuş basışı", " key presses");
                 default:
-                    return "Atanmamış";
+                    return L.T("Atanmamış", "Not assigned");
             }
         }
 
@@ -278,7 +278,7 @@ namespace K55Kontrol
             gKombinasyonYakalaniyor = true;
             Ana.GAtamalariDuraklatildi = true;
             Ana.KisayollariDuraklat();
-            GKombinasyonDugmesi.Content = "Tuşlara basın…";
+            GKombinasyonDugmesi.Content = L.T("Tuşlara basın…", "Press the keys…");
             GKombinasyonDugmesi.BorderBrush = (Brush)FindResource("Vurgu");
         }
 
@@ -323,7 +323,7 @@ namespace K55Kontrol
             kaydedici.AdimEklendi += delegate { MakroyuGoster(kaydedici.Adimlar, true); };
             kaydedici.Baslat();
             GKapsamKutusu.IsEnabled = GOzelAnahtari.IsEnabled = false;
-            GKayitDugmesi.Content = "● Kaydı durdur";
+            GKayitDugmesi.Content = L.T("● Kaydı durdur", "● Stop recording");
             GKayitDugmesi.Background = (Brush)FindResource("Tehlike");
             GKayitDugmesi.BorderBrush = (Brush)FindResource("Tehlike");
             GMakroTemizleDugmesi.IsEnabled = false;
@@ -344,7 +344,7 @@ namespace K55Kontrol
 
             Ana.GAtamalariDuraklatildi = false;
             Ana.KisayollariYenile();
-            GKayitDugmesi.Content = "Kaydı başlat";
+            GKayitDugmesi.Content = L.T("Kaydı başlat", "Start recording");
             GKayitDugmesi.ClearValue(Button.BackgroundProperty);
             GKayitDugmesi.ClearValue(Button.BorderBrushProperty);
             GMakroTemizleDugmesi.IsEnabled = true;
@@ -358,8 +358,8 @@ namespace K55Kontrol
             int basma = adimlar.Count(x => x.Basili);
             double sure = adimlar.Skip(1).Sum(x => x.BeklemeMs) / 1000.0;
             GMakroOzeti.Text = kayitta
-                ? (basma == 0 ? "Kaydediliyor… Şimdi tuşlara basın." : "Kaydediliyor… " + basma + " tuş basışı")
-                : (basma == 0 ? "Henüz makro kaydedilmedi." : basma + " tuş basışı, toplam " + sure.ToString("0.0") + " sn");
+                ? (basma == 0 ? L.T("Kaydediliyor… Şimdi tuşlara basın.", "Recording… Press keys now.") : L.T("Kaydediliyor… ", "Recording… ") + basma + L.T(" tuş basışı", " key presses"))
+                : (basma == 0 ? L.T("Henüz makro kaydedilmedi.", "No macro recorded yet.") : basma + L.T(" tuş basışı, toplam ", " key presses, total ") + sure.ToString("0.0") + L.T(" sn", " s"));
             GMakroOzeti.Foreground = (Brush)FindResource(kayitta ? "Tehlike" : "Metin");
 
             int gosterilen = 0;
@@ -374,7 +374,7 @@ namespace K55Kontrol
                 if (a.BeklemeMs >= 250 && gosterilen > 1)
                     GMakroAdimlari.Children.Add(new TextBlock
                     {
-                        Text = (a.BeklemeMs / 1000.0).ToString("0.0") + " sn", FontSize = 11,
+                        Text = (a.BeklemeMs / 1000.0).ToString("0.0") + L.T(" sn", " s"), FontSize = 11,
                         Foreground = (Brush)FindResource("SolukMetin"), VerticalAlignment = VerticalAlignment.Center,
                         Margin = new Thickness(0, 0, 6, 6)
                     });

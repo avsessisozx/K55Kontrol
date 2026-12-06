@@ -56,11 +56,11 @@ namespace K55Kontrol
         {
             var l = new List<Kaynak>
             {
-                new Kaynak { Anahtar = Cpu, Ad = "İşlemci (CPU) kullanımı", Birim = "%", VarsayilanAlt = 0, VarsayilanUst = 100 },
-                new Kaynak { Anahtar = Ram, Ad = "Bellek (RAM) kullanımı", Birim = "%", VarsayilanAlt = 0, VarsayilanUst = 100 },
+                new Kaynak { Anahtar = Cpu, Ad = L.T("İşlemci (CPU) kullanımı", "CPU usage"), Birim = "%", VarsayilanAlt = 0, VarsayilanUst = 100 },
+                new Kaynak { Anahtar = Ram, Ad = L.T("Bellek (RAM) kullanımı", "Memory (RAM) usage"), Birim = "%", VarsayilanAlt = 0, VarsayilanUst = 100 },
             };
             if (Nvidia.Sicaklik().HasValue)
-                l.Add(new Kaynak { Anahtar = GpuSicaklik, Ad = "Ekran kartı (GPU) sıcaklığı", Birim = "°C", VarsayilanAlt = 35, VarsayilanUst = 85, AralikDuzenlenebilir = true });
+                l.Add(new Kaynak { Anahtar = GpuSicaklik, Ad = L.T("Ekran kartı (GPU) sıcaklığı", "Graphics card (GPU) temperature"), Birim = "°C", VarsayilanAlt = 35, VarsayilanUst = 85, AralikDuzenlenebilir = true });
             foreach (var h in HwInfo.Okumalar())
                 if (h.Tur == 1)
                     l.Add(new Kaynak { Anahtar = h.Anahtar, Ad = "HWiNFO: " + h.Sensor + " – " + h.Etiket, Birim = "°C", VarsayilanAlt = 35, VarsayilanUst = 90, AralikDuzenlenebilir = true });

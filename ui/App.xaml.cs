@@ -35,7 +35,7 @@ namespace K55Kontrol
 
         public HashSet<Eylem> KisayolHatalari { get; private set; } = new HashSet<Eylem>();
 
-        private static readonly Profil KarartmaProfili = new Profil { Ad = "Işıklar kapalı", Mod = Mod.Kapali };
+        private static readonly Profil KarartmaProfili = new Profil { Ad = L.T("Işıklar kapalı", "Lights off"), Mod = Mod.Kapali };
 
         private Mutex tekKopya;
         private EventWaitHandle gosterSinyali;
@@ -163,7 +163,7 @@ namespace K55Kontrol
                 Profil p = Izleyici.EslesenProfil;
                 if (p != null && Ayarlar.Profiller.Contains(p))
                 {
-                    neden = "“" + Izleyici.EslesenUygulama + "” açık olduğu için “" + p.Ad + "” profili otomatik olarak etkin.";
+                    neden = "“" + Izleyici.EslesenUygulama + L.T("” açık olduğu için “", "” is open, so “") + p.Ad + L.T("” profili otomatik olarak etkin.", "” profile is active automatically.");
                     return p;
                 }
             }
@@ -172,8 +172,8 @@ namespace K55Kontrol
                 Profil p = Ayarlar.Bul(etkinKural.ProfilAdi);
                 if (p != null)
                 {
-                    neden = "Zamanlama (" + ZamanKurali.SaatYaz(etkinKural.Baslangic) + "–" + ZamanKurali.SaatYaz(etkinKural.Bitis) +
-                            ") nedeniyle “" + p.Ad + "” profili etkin.";
+                    neden = L.T("Zamanlama (", "Schedule (") + ZamanKurali.SaatYaz(etkinKural.Baslangic) + "–" + ZamanKurali.SaatYaz(etkinKural.Bitis) +
+                            L.T(") nedeniyle “", ") makes “") + p.Ad + L.T("” profili etkin.", "” profile active.");
                     return p;
                 }
             }
@@ -191,10 +191,10 @@ namespace K55Kontrol
         {
             get
             {
-                if (elleKapali) return "Işıkları kısayol ya da tepsi menüsüyle kapattınız.";
-                if (kilitli && Ayarlar.KilitteKapat) return "Ekran kilitli olduğu için ışıklar kapalı.";
-                if (ekranKapali && Ayarlar.EkranKapanincaKapat) return "Monitör kapalı olduğu için ışıklar kapalı.";
-                if (bosta && Ayarlar.BostaKapat) return "Bilgisayar " + Ayarlar.BostaDakika + " dakikadır boşta olduğu için ışıklar kapalı.";
+                if (elleKapali) return L.T("Işıkları kısayol ya da tepsi menüsüyle kapattınız.", "You turned the lights off with a shortcut or the tray menu.");
+                if (kilitli && Ayarlar.KilitteKapat) return L.T("Ekran kilitli olduğu için ışıklar kapalı.", "Lights are off because the screen is locked.");
+                if (ekranKapali && Ayarlar.EkranKapanincaKapat) return L.T("Monitör kapalı olduğu için ışıklar kapalı.", "Lights are off because the monitor is off.");
+                if (bosta && Ayarlar.BostaKapat) return L.T("Bilgisayar ", "The PC has been idle for ") + Ayarlar.BostaDakika + L.T(" dakikadır boşta olduğu için ışıklar kapalı.", " minutes, so the lights are off.");
                 return null;
             }
         }
@@ -304,7 +304,7 @@ namespace K55Kontrol
             Action a = DurumDegisti;
             if (a != null) a();
             if (tepsi != null)
-                tepsi.Text = Kisalt("K55 Kontrol – " + (KarartmaNedeni != null ? "ışıklar kapalı" : EtkinProfil.Ad), 63);
+                tepsi.Text = Kisalt("K55 Kontrol – " + (KarartmaNedeni != null ? L.T("ışıklar kapalı", "lights off") : EtkinProfil.Ad), 63);
         }
 
         private static string Kisalt(string s, int n) => s.Length <= n ? s : s.Substring(0, n - 1) + "…";
@@ -323,12 +323,12 @@ namespace K55Kontrol
         {
             switch (e)
             {
-                case Eylem.SonrakiProfil: return "Sonraki profil";
-                case Eylem.OncekiProfil: return "Önceki profil";
-                case Eylem.IsiklariAcKapat: return "Işıkları aç / kapat";
-                case Eylem.ParlaklikArtir: return "Parlaklığı artır";
-                case Eylem.ParlaklikAzalt: return "Parlaklığı azalt";
-                default: return "Sonraki efekt";
+                case Eylem.SonrakiProfil: return L.T("Sonraki profil", "Next profile");
+                case Eylem.OncekiProfil: return L.T("Önceki profil", "Previous profile");
+                case Eylem.IsiklariAcKapat: return L.T("Işıkları aç / kapat", "Lights on / off");
+                case Eylem.ParlaklikArtir: return L.T("Parlaklığı artır", "Brightness up");
+                case Eylem.ParlaklikAzalt: return L.T("Parlaklığı azalt", "Brightness down");
+                default: return L.T("Sonraki efekt", "Next effect");
             }
         }
 
@@ -351,14 +351,14 @@ namespace K55Kontrol
                 }
                 case Eylem.IsiklariAcKapat:
                     IsiklariAcKapat(!elleKapali);
-                    bildirim.Goster("", elleKapali ? "Işıklar kapatıldı" : "Işıklar açıldı", elleKapali ? null : etkin.Ad);
+                    bildirim.Goster("", elleKapali ? L.T("Işıklar kapatıldı", "Lights off") : L.T("Işıklar açıldı", "Lights on"), elleKapali ? null : etkin.Ad);
                     break;
                 case Eylem.ParlaklikArtir:
                 case Eylem.ParlaklikAzalt:
                     etkin.Parlaklik = Math.Max(0, Math.Min(100, etkin.Parlaklik + (e == Eylem.ParlaklikArtir ? 10 : -10)));
                     elleKapali = false;
                     Degisti();
-                    bildirim.Goster("", "Parlaklık %" + etkin.Parlaklik, etkin.Ad);
+                    bildirim.Goster("", L.T("Parlaklık ", "Brightness ") + L.Yuzde(etkin.Parlaklik), etkin.Ad);
                     break;
                 case Eylem.SonrakiEfekt:
                 {
@@ -412,7 +412,7 @@ namespace K55Kontrol
             }
             catch (Exception ex)
             {
-                bildirim.Goster("", "G" + n + " çalıştırılamadı", ex.Message);
+                bildirim.Goster("", "G" + n + L.T(" çalıştırılamadı", " could not run"), ex.Message);
             }
         }
 
@@ -464,7 +464,7 @@ namespace K55Kontrol
             menu.Opening += delegate
             {
                 menu.Items.Clear();
-                WF.ToolStripItem ac = menu.Items.Add("K55 Kontrol'ü aç", null, delegate { PencereyiGoster(); });
+                WF.ToolStripItem ac = menu.Items.Add(L.T("K55 Kontrol'ü aç", "Open K55 Kontrol"), null, delegate { PencereyiGoster(); });
                 ac.Font = new System.Drawing.Font(ac.Font, System.Drawing.FontStyle.Bold);
                 menu.Items.Add(new WF.ToolStripSeparator());
                 Profil etkin = EtkinProfil;
@@ -476,8 +476,8 @@ namespace K55Kontrol
                     menu.Items.Add(oge);
                 }
                 menu.Items.Add(new WF.ToolStripSeparator());
-                menu.Items.Add(elleKapali ? "Işıkları aç" : "Işıkları kapat", null, delegate { IsiklariAcKapat(!elleKapali); });
-                menu.Items.Add("Çıkış", null, delegate { Cik(); });
+                menu.Items.Add(elleKapali ? L.T("Işıkları aç", "Lights on") : L.T("Işıkları kapat", "Lights off"), null, delegate { IsiklariAcKapat(!elleKapali); });
+                menu.Items.Add(L.T("Çıkış", "Exit"), null, delegate { Cik(); });
             };
             menu.Items.Add("…");   // Opening olayının tetiklenmesi için menü boş olmamalı
 

@@ -57,7 +57,7 @@ namespace K55Kontrol
         public string HafizayaYaz(byte[] veri)
         {
             K55 k = klavye;
-            if (k == null || !k.Bagli) return "Klavye bağlı değil.";
+            if (k == null || !k.Bagli) return L.T("Klavye bağlı değil.", "Keyboard not connected.");
             try
             {
                 k.DonanimAydinlatmasiniYaz(veri);
@@ -256,17 +256,17 @@ namespace K55Kontrol
         {
             switch (m)
             {
-                case Mod.Sabit: return "Sabit renk";
-                case Mod.Bolgeler: return "Bölge renkleri";
-                case Mod.Nefes: return "Nefes";
-                case Mod.RenkDongusu: return "Renk döngüsü";
-                case Mod.GokkusagiDalgasi: return "Gökkuşağı dalgası";
-                case Mod.Kapali: return "Kapalı";
-                case Mod.Muzik: return "Müzik";
-                case Mod.Ekran: return "Ekran rengi";
-                case Mod.TusTepkisi: return "Tuşa tepki";
-                case Mod.Gosterge: return "Sistem göstergesi";
-                default: return "Klavyenin kendi modu";
+                case Mod.Sabit: return L.T("Sabit renk", "Static color");
+                case Mod.Bolgeler: return L.T("Bölge renkleri", "Zone colors");
+                case Mod.Nefes: return L.T("Nefes", "Breathing");
+                case Mod.RenkDongusu: return L.T("Renk döngüsü", "Color cycle");
+                case Mod.GokkusagiDalgasi: return L.T("Gökkuşağı dalgası", "Rainbow wave");
+                case Mod.Kapali: return L.T("Kapalı", "Off");
+                case Mod.Muzik: return L.T("Müzik", "Music");
+                case Mod.Ekran: return L.T("Ekran rengi", "Screen color");
+                case Mod.TusTepkisi: return L.T("Tuşa tepki", "Reactive typing");
+                case Mod.Gosterge: return L.T("Sistem göstergesi", "System meter");
+                default: return L.T("Klavyenin kendi modu", "Keyboard's own mode");
             }
         }
 
