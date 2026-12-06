@@ -49,7 +49,7 @@ namespace K55Kontrol
 
             HafizaParlaklikCubugu.ValueChanged += delegate
             {
-                HafizaParlaklikDegeri.Text = "%" + (int)HafizaParlaklikCubugu.Value;
+                HafizaParlaklikDegeri.Text = L.Yuzde((int)HafizaParlaklikCubugu.Value);
                 if (yukleniyor) return;
                 Hafiza.Parlaklik = (int)Math.Round(HafizaParlaklikCubugu.Value);
                 Ana.Degisti();
@@ -181,7 +181,7 @@ namespace K55Kontrol
                 HafizaAsagi.IsChecked = d.Yon == DonanimYonu.Asagi;
 
                 HafizaParlaklikCubugu.Value = d.Parlaklik;
-                HafizaParlaklikDegeri.Text = "%" + d.Parlaklik;
+                HafizaParlaklikDegeri.Text = L.Yuzde(d.Parlaklik);
             }
             finally { yukleniyor = false; }
         }

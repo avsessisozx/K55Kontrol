@@ -11,5 +11,8 @@ namespace K55Kontrol
             (Environment.GetEnvironmentVariable("K55_DIL") ?? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) == "tr";
 
         public static string T(string tr, string en) { return TR ? tr : en; }
+
+        // Turkcede %50, Ingilizcede 50%.
+        public static string Yuzde(int n) { return TR ? "%" + n : n + "%"; }
     }
 }

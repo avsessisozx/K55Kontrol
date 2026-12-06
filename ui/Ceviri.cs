@@ -147,7 +147,7 @@ namespace K55Kontrol
             var tb = kok as TextBlock;
             if (tb != null)
             {
-                if (tb.Inlines.Count > 0) foreach (var i in tb.Inlines) { var r = i as Run; if (r != null) r.Text = Cevir(r.Text); }
+                if (tb.Inlines.Count > 0) foreach (var i in new List<Inline>(tb.Inlines)) { var r = i as Run; if (r != null) r.Text = Cevir(r.Text); }
                 else tb.Text = Cevir(tb.Text);
             }
             var cc = kok as ContentControl; if (cc != null && cc.Content is string) cc.Content = Cevir((string)cc.Content);
@@ -157,7 +157,8 @@ namespace K55Kontrol
             var ic = kok as ItemsControl;
             if (ic != null && ic.ItemsSource == null)
                 for (int n = 0; n < ic.Items.Count; n++) if (ic.Items[n] is string) ic.Items[n] = Cevir((string)ic.Items[n]);
-            foreach (object c in LogicalTreeHelper.GetChildren(kok))
+            var cocuklar = new List<object>(); foreach (object c in LogicalTreeHelper.GetChildren(kok)) cocuklar.Add(c);
+            foreach (object c in cocuklar)
             {
                 var d = c as DependencyObject; if (d != null) Cevir(d);
             }

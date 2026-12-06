@@ -116,7 +116,7 @@ namespace K55Kontrol
                 parcalar.Add(RastgeleRenkler ? L.T("rastgele renkler", "random colors") : Renk1.Hex + " / " + Renk2.Hex);
             if (HiziVar(Efekt))
                 parcalar.Add(Hiz == DonanimHizi.Yavas ? L.T("yavaş", "slow") : Hiz == DonanimHizi.Hizli ? L.T("hızlı", "fast") : L.T("orta hız", "medium speed"));
-            if (Parlaklik < 100) parcalar.Add("%" + Parlaklik);
+            if (Parlaklik < 100) parcalar.Add(L.Yuzde(Parlaklik));
             return string.Join(" · ", parcalar);
         }
 

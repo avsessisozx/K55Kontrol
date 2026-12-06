@@ -358,7 +358,7 @@ namespace K55Kontrol
                     etkin.Parlaklik = Math.Max(0, Math.Min(100, etkin.Parlaklik + (e == Eylem.ParlaklikArtir ? 10 : -10)));
                     elleKapali = false;
                     Degisti();
-                    bildirim.Goster("", L.T("Parlaklık %", "Brightness %") + etkin.Parlaklik, etkin.Ad);
+                    bildirim.Goster("", L.T("Parlaklık ", "Brightness ") + L.Yuzde(etkin.Parlaklik), etkin.Ad);
                     break;
                 case Eylem.SonrakiEfekt:
                 {

@@ -243,7 +243,7 @@ namespace K55Kontrol
 
             ParlaklikCubugu.ValueChanged += delegate
             {
-                ParlaklikDegeri.Text = "%" + (int)ParlaklikCubugu.Value;
+                ParlaklikDegeri.Text = L.Yuzde((int)ParlaklikCubugu.Value);
                 if (yukleniyor) return;
                 Ana.EtkinProfil.Parlaklik = (int)Math.Round(ParlaklikCubugu.Value);
                 Ana.Degisti();
@@ -295,7 +295,7 @@ namespace K55Kontrol
 
                 ParlaklikCubugu.Value = p.Parlaklik;
                 HizCubugu.Value = p.Hiz;
-                ParlaklikDegeri.Text = "%" + p.Parlaklik;
+                ParlaklikDegeri.Text = L.Yuzde(p.Parlaklik);
                 HizDegeri.Text = p.Hiz + " / 10";
 
                 bool bolgeli = p.Mod == Mod.Bolgeler;
@@ -505,7 +505,7 @@ namespace K55Kontrol
                     {
                         Background = (Brush)FindResource("Basari"), CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 1, 8, 2),
                         HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
-                        Child = new TextBlock { Text = "Etkin", FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.Black }
+                        Child = new TextBlock { Text = L.T("Etkin", "Active"), FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.Black }
                     });
                 }
                 icerik.Children.Add(ust);
