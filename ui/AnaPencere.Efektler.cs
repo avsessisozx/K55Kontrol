@@ -79,7 +79,7 @@ namespace K55Kontrol
 
                 bool hwinfo = kaynaklar.Any(k => k.Anahtar.StartsWith("hwinfo:"));
                 GostergeNotu.Text = hwinfo ? ""
-                    : "İşlemci sıcaklığı için HWiNFO'yu “Shared Memory Support” seçeneği açık olarak çalıştırın; sıcaklıklar bu listeye eklenir.";
+                    : L.T("İşlemci sıcaklığı için HWiNFO'yu “Shared Memory Support” seçeneği açık olarak çalıştırın; sıcaklıklar bu listeye eklenir.", "For CPU temperature, run HWiNFO with “Shared Memory Support” enabled; temperatures are then added to this list.");
                 GostergeNotu.Visibility = hwinfo ? Visibility.Collapsed : Visibility.Visible;
                 KaynagiSec(Ana.EtkinProfil);
             }
@@ -95,7 +95,7 @@ namespace K55Kontrol
                 // Seçili kaynak şu an yok (ör. HWiNFO kapalı): listede belirt ama seçimi değiştirme.
                 oge = new ComboBoxItem
                 {
-                    Content = "Kullanılamıyor (" + p.GostergeKaynagi + ")",
+                    Content = L.T("Kullanılamıyor (", "Unavailable (") + p.GostergeKaynagi + ")",
                     Tag = new SistemGostergesi.Kaynak { Anahtar = p.GostergeKaynagi, Ad = "", Birim = "", AralikDuzenlenebilir = true },
                     IsEnabled = false
                 };
@@ -126,7 +126,7 @@ namespace K55Kontrol
             if (p.Mod != Mod.Gosterge) return;
             var k = (GostergeKaynakKutusu.SelectedItem as ComboBoxItem)?.Tag as SistemGostergesi.Kaynak;
             double? v = Ana.Kaynaklar.Gosterge.Deger(p.GostergeKaynagi);
-            GostergeSimdi.Text = v.HasValue ? "Şu an: " + Math.Round(v.Value) + " " + (k?.Birim ?? "") : "Veri bekleniyor…";
+            GostergeSimdi.Text = v.HasValue ? L.T("Şu an: ", "Now: ") + Math.Round(v.Value) + " " + (k?.Birim ?? "") : L.T("Veri bekleniyor…", "Waiting for data…");
         }
     }
 }

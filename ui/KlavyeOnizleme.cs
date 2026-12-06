@@ -197,7 +197,7 @@ namespace K55Kontrol
                         else if (i == uzerindekiBolge)
                             dc.DrawRoundedRectangle(null, UzerindeKalemi, alan, u * 0.3, u * 0.3);
 
-                        var yazi = new FormattedText("Bölge " + (i + 1), System.Globalization.CultureInfo.CurrentCulture,
+                        var yazi = new FormattedText(L.T("Bölge ", "Zone ") + (i + 1), System.Globalization.CultureInfo.CurrentCulture,
                             FlowDirection.LeftToRight, new Typeface("Segoe UI"), Math.Max(10, u * 0.42),
                             i == SeciliBolge ? Brushes.White : NumaraRengi, 1.0);
                         dc.DrawText(yazi, new Point(alan.X + (alan.Width - yazi.Width) / 2, govde.Bottom + u * 0.25));

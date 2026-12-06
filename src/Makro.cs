@@ -206,13 +206,13 @@ namespace K55Kontrol
         {
             switch (m)
             {
-                case MedyaTusu.Sonraki: return "Sonraki parça";
-                case MedyaTusu.Onceki: return "Önceki parça";
-                case MedyaTusu.Durdur: return "Durdur";
-                case MedyaTusu.SesArtir: return "Sesi artır";
-                case MedyaTusu.SesAzalt: return "Sesi azalt";
-                case MedyaTusu.SessizeAl: return "Sessize al / aç";
-                default: return "Oynat / duraklat";
+                case MedyaTusu.Sonraki: return L.T("Sonraki parça", "Next track");
+                case MedyaTusu.Onceki: return L.T("Önceki parça", "Previous track");
+                case MedyaTusu.Durdur: return L.T("Durdur", "Stop");
+                case MedyaTusu.SesArtir: return L.T("Sesi artır", "Volume up");
+                case MedyaTusu.SesAzalt: return L.T("Sesi azalt", "Volume down");
+                case MedyaTusu.SessizeAl: return L.T("Sessize al / aç", "Mute / unmute");
+                default: return L.T("Oynat / duraklat", "Play / pause");
             }
         }
 

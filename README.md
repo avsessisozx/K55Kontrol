@@ -1,109 +1,99 @@
-# K55 Kontrol
+# K55 Kontrol — lightweight iCUE alternative for the Corsair K55 RGB PRO
 
-> ⬇️ **İndir:** [Windows (ZIP)](https://github.com/avsessisozx/K55Kontrol/releases/latest/download/K55Kontrol.zip)
+**English** · [Türkçe](README.tr.md)
 
-**Corsair K55 RGB PRO** klavye için iCUE gerektirmeyen, hafif ve tamamen Türkçe aydınlatma ve makro uygulaması.
+> ⬇️ **Download:** [Windows (ZIP)](https://github.com/avsessisozx/K55Kontrol/releases/latest/download/K55Kontrol.zip)
 
-![K55 Kontrol ekran görüntüsü](docs/ekran-goruntusu.png)
+**Control the lighting, G1–G6 macro keys and keyboard memory of the Corsair K55 RGB PRO — without iCUE.**
 
-- Yaklaşık 200 KB, kurulum gerektirmez (iCUE yaklaşık 800 MB)
-- Windows'ta hazır gelen .NET Framework 4.8 ile çalışır
-- Telemetri, hesap, internet bağlantısı yok
+![K55 Kontrol screenshot](docs/ekran-goruntusu.png)
 
-> Bu proje Corsair ile bağlantılı değildir ve Corsair tarafından desteklenmez. "Corsair", "K55" ve "iCUE"
-> Corsair Gaming, Inc.'in markalarıdır; burada yalnızca uyumlu donanımı belirtmek için kullanılır.
+- About 200 KB, portable, no installer (iCUE is about 800 MB)
+- Runs on .NET Framework 4.8, which ships with Windows
+- No telemetry, no account, no internet connection
+- Interface in English or Turkish (follows your Windows language)
 
-## İndirme ve kullanım
+> This project is not affiliated with or endorsed by Corsair. "Corsair", "K55" and "iCUE" are trademarks of
+> Corsair Gaming, Inc., used here only to name compatible hardware.
 
-1. [Releases](../../releases) sayfasından son sürümün `K55Kontrol.zip` dosyasını indirin ve bir klasöre çıkarın.
-2. `K55Kontrol.exe`'yi çalıştırın. İmzasız bir program olduğu için Windows SmartScreen uyarı gösterebilir:
-   **Ek bilgi → Yine de çalıştır**.
-3. **iCUE'yu kapatın.** İkisi aynı anda çalışırsa ikisi de klavyeye yazar ve renkler çakışır. Uygulama iCUE'yu fark
-   edip kapatma düğmesi gösterir; kalıcı olarak kapatmak için Görev Yöneticisi → Başlangıç sekmesini kullanın.
-4. İsterseniz Ayarlar'dan "Windows açılınca başlat"ı açın; uygulama sistem tepsisinde sessizce başlar.
+## Download and use
 
-Desteklenen cihaz: Corsair K55 RGB PRO (USB `1B1C:1BA4`, 5 aydınlatma bölgesi ve Windows kilidi göstergesi). Başka modeller desteklenmez.
+1. Download `K55Kontrol.zip` from the latest [release](../../releases) and unzip it anywhere.
+2. Run `K55Kontrol.exe`. It is unsigned, so Windows SmartScreen may warn: **More info → Run anyway**.
+3. **Close iCUE.** If both run, both write to the keyboard and colors clash. The app detects iCUE and offers a
+   close button; to disable it permanently use Task Manager → Startup.
+4. Optional: Settings → "Start with Windows" — the app starts quietly in the system tray.
 
-## Özellikler
+Supported device: Corsair K55 RGB PRO (USB `1B1C:1BA4`, 5 lighting zones and Windows-lock indicator). Other models are not supported.
 
-**Aydınlatma**
-- Klavyenin canlı önizlemesi (gerçek klavyeyle eş zamanlı), renk seçici, parlaklık ve hız ayarı
-- Efektler: Sabit renk, Bölge renkleri, Nefes, Renk döngüsü, Gökkuşağı dalgası, Kapalı, Klavyenin kendi modu
-- Veriye dayalı efektler (yalnızca seçiliyken çalışır):
-  - **Müzik:** hoparlöre giden ses (mikrofon değil) 5 frekans bandına ayrılır, bas soldan tiz sağdan
-  - **Ekran rengi:** ana ekranın 5 dikey şeridinin rengi klavyede aynı konumdaki bölgeye yansır
-  - **Tuşa tepki:** basılan tuşun bölgesi parlar (yalnızca tuşun konumu kullanılır, hiçbir şey kaydedilmez)
-  - **Sistem göstergesi:** CPU/RAM kullanımı, NVIDIA GPU sıcaklığı ya da HWiNFO sıcaklıkları yeşilden kırmızıya çubuk olarak
-- Profil ve efekt değişimlerinde yumuşak geçiş
-- **Klavye hafızası:** seçili profil (ya da elle ayarlanan bir efekt) klavyenin kendi hafızasına yazılır;
-  K55 Kontrol kapalıyken, oturum açılmadan önce ya da başka bir bilgisayarda da bu aydınlatma görünür.
-  Hafızada saklanabilen efektler: sabit renk, gökkuşağı dalgası, renk kayması, renk nabzı, renk dalgası,
-  vizör, tuşa tepki, suluboya
+## Features
 
-**Profiller ve otomasyon**
-- Profil oluşturma, adlandırma, çoğaltma, silme
-- Programa göre otomatik profil: profile bağlı bir program açılınca o profil devreye girer, kapanınca geri dönülür
-- Zamanlanmış profiller (ör. 22:00–07:00 arası "Gece"). Öncelik: açık program > zamanlama > elle seçim
-- Işıkları otomatik kapatma: ekran kilitlenince, monitör kapanınca, belirli süre boşta kalınca
+**Lighting**
+- Live keyboard preview (in sync with the real keyboard), color picker, brightness and speed
+- Effects: Static color, Zone colors, Breathing, Color cycle, Rainbow wave, Off, Keyboard's own mode
+- Data-driven effects (run only while selected):
+  - **Music:** the sound going to your speakers (not the microphone) split into 5 bands, bass left, treble right
+  - **Screen color:** the color of 5 vertical strips of your main screen mirrored to the matching zone
+  - **Reactive typing:** the zone of the pressed key lights up (only the key's position is used, nothing is recorded)
+  - **System meter:** CPU/RAM usage, NVIDIA GPU temperature or HWiNFO temperatures as a green-to-red bar
+- Smooth transitions between profiles and effects
+- **Keyboard memory:** write the selected profile (or a hand-set effect) to the keyboard's own memory, so it shows
+  when K55 Kontrol is closed, before you log in, or on another computer. Storable effects: static color,
+  rainbow wave, color shift, color pulse, color wave, visor, reactive typing, watercolor
 
-**Tuşlar**
-- **G1–G6 makro tuşları:** tuş kombinasyonu, metin yazma, program/web sitesi açma, medya kontrolü,
-  K55 Kontrol eylemi (profil değiştirme vb.) ya da zamanlamasıyla kaydedilmiş makro atanabilir.
-  Atamalar geneldir; istenen profilde istenen tuşa özel bir atama yapılabilir (ör. "Oyun" profilinde G1 başka iş yapar)
-- Genel kısayollar (varsayılan Ctrl+Alt+→/←/K/↑/↓/E) ve ekranın altında kısa bildirim; tuşlar değiştirilebilir
-- Sistem tepsisi menüsü (profil seçimi, ışıkları aç/kapat)
+**Profiles and automation**
+- Create, rename, duplicate and delete profiles
+- Per-program profiles: a profile turns on when its program opens and switches back when it closes
+- Scheduled profiles (e.g. "Night" from 22:00 to 07:00). Priority: open program > schedule > manual choice
+- Turn lights off automatically when the screen locks, the monitor turns off, or the PC is idle
 
-Ayarlar `%APPDATA%\K55Kontrol\ayarlar.json` dosyasında tutulur. Uygulamadan çıkınca klavye kendi (donanım) moduna,
-yani hafızasına yazılmış aydınlatmaya döner.
+**Keys**
+- **G1–G6 macro keys:** send a key combination, type text, open a program or website, media control,
+  a K55 Kontrol action (switch profile etc.) or a recorded macro with timing. Assignments are global, with
+  optional per-profile overrides (e.g. G1 does something else in the "Gaming" profile)
+- Global shortcuts (default Ctrl+Alt+→/←/K/↑/↓/E) with a small on-screen notification; keys are configurable
+- System tray menu (choose profile, lights on/off)
+- Windows key lock for gaming
 
-## Bilinen sınırlamalar
-- G tuşları ve veriye dayalı efektler yalnızca K55 Kontrol açıkken çalışır.
-- Yönetici olarak çalışan programlara G tuşlarıyla tuş gönderilemez (Windows kısıtlaması).
-- K55 Kontrol açıkken klavyenin parlaklık ve Windows kilidi tuşlarını iCUE gibi uygulama işler: parlaklık tuşu
-  klavyenin parlaklık kademesini her basışta bir düşürür (en parlak → … → kapalı → en parlak), kilit tuşu Windows
-  tuşu kilidini açıp kapatır (kilitliyken gösterge ışığı beyaz). Uygulama kapalıyken bu tuşları klavye kendisi işler.
-- Ekran rengi efekti, tam ekran (exclusive) çalışan bazı oyunlarda siyah kalabilir.
-- İşlemci sıcaklığı yalnızca HWiNFO "Shared Memory Support" açıkken okunabilir.
-- K55 RGB PRO'da tuş bazında RGB yoktur; aydınlatma 5 bölgeliktir.
+Settings live in `%APPDATA%\K55Kontrol\ayarlar.json`. When the app exits, the keyboard returns to its hardware mode,
+i.e. the lighting stored in its memory.
 
-## Derleme
+## Known limitations
+- G keys and data-driven effects work only while K55 Kontrol is running.
+- G keys cannot send keys to programs running as administrator (Windows restriction).
+- While K55 Kontrol runs, the brightness and Windows-lock keys are handled like iCUE does: brightness steps down each
+  press (brightest → … → off → brightest), the lock key toggles the Windows key lock (indicator white when locked).
+- Screen color may stay black in some exclusive-fullscreen games.
+- CPU temperature needs HWiNFO with "Shared Memory Support" enabled.
+- The K55 RGB PRO has no per-key RGB; lighting has 5 zones.
 
-Visual Studio 2019 ya da 2022 derleme araçları (MSBuild) gerekir; .NET Framework 4.8 hedefleme paketi gerekmez.
+## Build
+
+Requires Visual Studio 2019 or 2022 build tools (MSBuild); no .NET 4.8 targeting pack needed.
 
     derle.cmd
 
-Çıktılar `bin\` klasörüne yazılır:
-- `K55Kontrol.exe`: uygulama
-- `ProtokolTesti.exe`: bölgeleri sırayla yakıp klavye protokolünü dener
-- `KaynakTesti.exe`: efekt veri kaynaklarını (ses, ekran, CPU/RAM/GPU) klavyeye dokunmadan dener
-- `TusGozlemi.exe [saniye] [dosya]`: klavyenin ham HID raporlarını ve tuş basışlarını kaydeder
-- `BirimTesti.exe`: klavyeye dokunmadan ışık eşlemesini, hafıza verisini (iCUE'nun yazdığı baytlarla) ve ayarları denetler; derle.cmd her derlemede çalıştırır
-- `IsikTesti.exe [saniye]`: 6 ışığın her birini ayrı renkte yakar (ışıkların konumunu bulmak için)
-- `HafizaTesti.exe [RRGGBB]`: klavye hafızasına sabit bir renk yazar ve klavyeyi kendi moduna geçirir
+Outputs go to `bin\`: `K55Kontrol.exe` plus test tools (`ProtokolTesti`, `KaynakTesti`, `TusGozlemi`, `BirimTesti`,
+`IsikTesti`, `HafizaTesti`). `BirimTesti.exe` runs on every build without touching the keyboard.
+Force the interface language for testing with `K55_DIL=en` or `K55_DIL=tr`.
 
-Uygulama simgesi `araclar\simge-olustur.ps1` ile üretilir (`assets\K55Kontrol.ico`).
+Source folders: `src\` device protocol, effect engine, data sources, settings, macros · `ui\` WPF interface · `test\` test and observation tools.
 
-### Klasörler
-- `src\` cihaz protokolü, efekt motoru ve veri kaynakları, ayarlar, makrolar
-- `ui\` WPF arayüzü (tema, ana pencere ve sayfaları, klavye önizlemesi, renk seçici, bildirim)
-- `test\` test ve gözlem araçları
+## Protocol notes
+- Lighting: interface MI_01, usage page 0xFF42, 65-byte reports. Software mode (`08 01 03 00 02`),
+  start transaction (`08 0D 00 <endpoint>`), block write (`08 06 …` / `08 07 …`), planar R/G/B data (6 LEDs),
+  end transaction (`08 05 01 00`). Responses: `[2]` command echo, `[3]` status (0 = OK). LED 0 is the
+  Windows-lock / macro-record indicator, 1–5 are key zones.
+- Keyboard memory: in software mode open file `0x6D61` (`08 0D 01 61 6D`), clear (`08 09 01`),
+  write (`08 06 01 <length> …`), close (`08 05 01 01`). Layout: `[effect code, 2 bytes LE] [color type] [speed]
+  [direction] [00] [color count] [brightness, B, G, R]… [LED count] [LED list]`. Details in `src\DonanimAydinlatmasi.cs`.
+- G keys do not send Windows key presses. Reports from interface MI_02 (usage page 0xFF42, usage 2) with
+  `report[2] = 0x02` carry a pressed-key bitmap: G1–G5 = `report[19]` bits 0x08–0x80, G6 = `report[20]` bit 0x01.
 
-## Protokol notları
-- Aydınlatma: arayüz MI_01, usage page 0xFF42, 65 baytlık raporlar. Yazılım modu (`08 01 03 00 02`),
-  işlem başlat (`08 0D 00 <uç nokta>`), blok yazma (`08 06 …` / `08 07 …`), düzlemsel R/G/B verisi (6 ışık),
-  işlem bitir (`08 05 01 00`). Uygulama `0x01` aydınlatma uç noktasını kullanır. Cevaplarda `[2]` komut yankısı,
-  `[3]` durumdur (0 = başarılı). 0 numaralı ışık Windows kilidi / makro kaydı göstergesidir, 1–5 tuş bölgeleridir.
-- Klavye hafızası: yazılım modundayken `0x6D61` dosyası açılır (`08 0D 01 61 6D`), temizlenir (`08 09 01`),
-  yazılır (`08 06 01 <uzunluk> …`) ve kapatılır (`08 05 01 01`). Veri: `[efekt kodu, 2 bayt LE] [renk türü] [hız]
-  [yön] [00] [renk sayısı] [parlaklık, B, G, R]… [ışık sayısı] [ışık listesi]`. Ayrıntılar `src\DonanimAydinlatmasi.cs` içinde.
-- G tuşları Windows'a tuş basışı göndermez. Klavyenin MI_02 arayüzünden (usage page 0xFF42, usage 2) gelen
-  raporlarda (`rapor[2] = 0x02`) basılı tuş bit haritası bulunur: G1–G5 = `rapor[19]` bitleri 0x08–0x80,
-  G6 = `rapor[20]` biti 0x01.
+## Thanks
+The lighting protocol structure was learned from the "Corsair V2" protocol documented by
+[OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB); the code in this project is written from scratch.
+G-key reports were decoded by observing the real device.
 
-## Teşekkür
-Aydınlatma protokolünün yapısı [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB) projesinin
-belgelediği "Corsair V2" protokolünden öğrenildi; bu projedeki kod ise sıfırdan yazılmıştır.
-G tuşu raporları gerçek cihaz üzerinde gözlemlenerek çözüldü.
-
-## Lisans
+## License
 [MIT](LICENSE)

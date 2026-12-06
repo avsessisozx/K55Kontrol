@@ -190,9 +190,9 @@ namespace K55Kontrol
 
         private static void Denetle(byte[] cevap, string islem)
         {
-            if (cevap == null) throw new IOException("Klavye cevap vermedi (" + islem + ").");
+            if (cevap == null) throw new IOException(L.T("Klavye cevap vermedi (", "Keyboard did not respond (") + islem + ").");
             if (cevap.Length > 3 && cevap[3] != 0)
-                throw new IOException("Klavye isteği reddetti (" + islem + ", kod " + cevap[3] + ").");
+                throw new IOException(L.T("Klavye isteği reddetti (", "Keyboard rejected the request (") + islem + ", kod " + cevap[3] + ").");
         }
 
         // Veriyi verilen tutamaca blok halinde yazar: ilk pakette 4 baytlık uzunluk, sonra devam paketleri.

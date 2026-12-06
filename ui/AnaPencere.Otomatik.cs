@@ -17,7 +17,7 @@ namespace K55Kontrol
         {
             KuralEkleDugmesi.Click += delegate
             {
-                Profil gece = Ayar.Bul("Gece") ?? Ayar.Profiller[0];
+                Profil gece = Ayar.Bul(L.T("Gece", "Night")) ?? Ayar.Profiller[0];
                 Ayar.Zamanlamalar.Add(new ZamanKurali { Baslangic = 22 * 60, Bitis = 7 * 60, ProfilAdi = gece.Ad });
                 Ana.Degisti();
                 KurallariYenile();
@@ -32,7 +32,7 @@ namespace K55Kontrol
             };
             BostaCubugu.ValueChanged += delegate
             {
-                BostaDegeri.Text = (int)BostaCubugu.Value + " dk";
+                BostaDegeri.Text = (int)BostaCubugu.Value + L.T(" dk", " min");
                 if (yukleniyor) return;
                 Ayar.BostaDakika = (int)BostaCubugu.Value;
                 Ana.Degisti();
@@ -47,7 +47,7 @@ namespace K55Kontrol
             BostaAnahtari.IsChecked = Ayar.BostaKapat;
             BostaSureAlani.IsEnabled = Ayar.BostaKapat;
             BostaCubugu.Value = Ayar.BostaDakika;
-            BostaDegeri.Text = Ayar.BostaDakika + " dk";
+            BostaDegeri.Text = Ayar.BostaDakika + L.T(" dk", " min");
             yukleniyor = false;
             KurallariYenile();
         }
@@ -65,7 +65,7 @@ namespace K55Kontrol
                     satir.ColumnDefinitions.Add(new ColumnDefinition { Width = g });
 
                 CheckBox etkin = new CheckBox { Style = (Style)FindResource("Anahtar"), IsChecked = k.Etkin, VerticalAlignment = VerticalAlignment.Center,
-                    ToolTip = "Bu zamanlamayı aç / kapat" };
+                    ToolTip = L.T("Bu zamanlamayı aç / kapat", "Turn this schedule on / off") };
                 etkin.Click += delegate { k.Etkin = etkin.IsChecked == true; Ana.Degisti(); KurallariYenile(); };
                 Ekle(satir, etkin, 0);
 
@@ -73,7 +73,7 @@ namespace K55Kontrol
                 Ekle(satir, new TextBlock { Text = "–", Foreground = (Brush)FindResource("IkincilMetin"), VerticalAlignment = VerticalAlignment.Center,
                     Margin = new Thickness(8, 0, 8, 0) }, 2);
                 Ekle(satir, SaatKutusu(k, false), 3);
-                Ekle(satir, new TextBlock { Text = "arası", Foreground = (Brush)FindResource("IkincilMetin"), VerticalAlignment = VerticalAlignment.Center,
+                Ekle(satir, new TextBlock { Text = L.T("arası", "between"), Foreground = (Brush)FindResource("IkincilMetin"), VerticalAlignment = VerticalAlignment.Center,
                     Margin = new Thickness(10, 0, 14, 0) }, 4);
 
                 ComboBox profil = new ComboBox { MinWidth = 180, HorizontalAlignment = HorizontalAlignment.Left };
@@ -82,7 +82,7 @@ namespace K55Kontrol
                 if (hedef != null) profil.SelectedItem = hedef.Ad;
                 else
                 {
-                    profil.Items.Insert(0, "(silinmiş profil)");
+                    profil.Items.Insert(0, L.T("(silinmiş profil)", "(deleted profile)"));
                     profil.SelectedIndex = 0;
                 }
                 profil.SelectionChanged += delegate
@@ -101,9 +101,9 @@ namespace K55Kontrol
                     {
                         Background = (Brush)FindResource("Basari"), CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 1, 8, 2),
                         VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 4, 0),
-                        Child = new TextBlock { Text = "Şu an etkin", FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.Black }
+                        Child = new TextBlock { Text = L.T("Şu an etkin", "Active now"), FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Brushes.Black }
                     });
-                Button sil = new Button { Content = "", Style = (Style)FindResource("BaslikDugmesi"), FontSize = 13, ToolTip = "Zamanlamayı sil",
+                Button sil = new Button { Content = "", Style = (Style)FindResource("BaslikDugmesi"), FontSize = 13, ToolTip = L.T("Zamanlamayı sil", "Delete schedule"),
                     Margin = new Thickness(8, 0, 0, 0) };
                 sil.Click += delegate { Ayar.Zamanlamalar.Remove(k); Ana.Degisti(); KurallariYenile(); };
                 sag.Children.Add(sil);
@@ -126,7 +126,7 @@ namespace K55Kontrol
                 Width = 88, Padding = new Thickness(4, 6, 4, 6), FontFamily = new FontFamily("Consolas"), FontSize = 15,
                 TextAlignment = TextAlignment.Center,
                 Text = ZamanKurali.SaatYaz(baslangic ? k.Baslangic : k.Bitis), MaxLength = 5,
-                ToolTip = baslangic ? "Başlangıç saati (SS:DD)" : "Bitiş saati (SS:DD)"
+                ToolTip = baslangic ? L.T("Başlangıç saati (SS:DD)", "Start time (HH:MM)") : L.T("Bitiş saati (SS:DD)", "End time (HH:MM)")
             };
             Action uygula = delegate
             {
@@ -158,12 +158,12 @@ namespace K55Kontrol
 
         private static readonly Dictionary<Eylem, string> EylemAciklamalari = new Dictionary<Eylem, string>
         {
-            { Eylem.SonrakiProfil, "Profil listesinde bir sonrakine geçer." },
-            { Eylem.OncekiProfil, "Bir önceki profile geçer." },
-            { Eylem.IsiklariAcKapat, "Tüm ışıkları kapatır ya da geri açar." },
-            { Eylem.ParlaklikArtir, "Etkin profilin parlaklığını %10 artırır." },
-            { Eylem.ParlaklikAzalt, "Etkin profilin parlaklığını %10 azaltır." },
-            { Eylem.SonrakiEfekt, "Etkin profilin efektini sırayla değiştirir." },
+            { Eylem.SonrakiProfil, L.T("Profil listesinde bir sonrakine geçer.", "Switches to the next profile in the list.") },
+            { Eylem.OncekiProfil, L.T("Bir önceki profile geçer.", "Switches to the previous profile.") },
+            { Eylem.IsiklariAcKapat, L.T("Tüm ışıkları kapatır ya da geri açar.", "Turns all lights off or back on.") },
+            { Eylem.ParlaklikArtir, L.T("Etkin profilin parlaklığını %10 artırır.", "Raises the active profile's brightness by 10%.") },
+            { Eylem.ParlaklikAzalt, L.T("Etkin profilin parlaklığını %10 azaltır.", "Lowers the active profile's brightness by 10%.") },
+            { Eylem.SonrakiEfekt, L.T("Etkin profilin efektini sırayla değiştirir.", "Cycles the active profile's effect.") },
         };
 
         private void KisayollarSayfasiniKur()
@@ -209,7 +209,7 @@ namespace K55Kontrol
                 if (Ayar.KisayollarEtkin && Ana.KisayolHatalari.Contains(e))
                     sol.Children.Add(new TextBlock
                     {
-                        Text = "Bu kombinasyonu başka bir program kullanıyor; farklı bir tane seçin.",
+                        Text = L.T("Bu kombinasyonu başka bir program kullanıyor; farklı bir tane seçin.", "Another program uses this combination; choose a different one."),
                         FontSize = 12, Foreground = (Brush)FindResource("Uyari"), Margin = new Thickness(0, 3, 0, 0)
                     });
                 satir.Children.Add(sol);
@@ -236,7 +236,7 @@ namespace K55Kontrol
             yakalananEylem = e;
             yakalananDugme = dugme;
             Ana.KisayollariDuraklat();
-            dugme.Content = "Tuşlara basın…";
+            dugme.Content = L.T("Tuşlara basın…", "Press the keys…");
             dugme.BorderBrush = (Brush)FindResource("Vurgu");
             dugme.Foreground = (Brush)FindResource("VurguAcik");
         }
@@ -277,7 +277,7 @@ namespace K55Kontrol
                 bool fonksiyonTusu = tus >= Key.F1 && tus <= Key.F24;
                 if ((degistirici & (Kisayol.Ctrl | Kisayol.Alt | Kisayol.Win)) == 0 && !fonksiyonTusu)
                 {
-                    yakalananDugme.Content = "Ctrl, Alt veya Win ekleyin";
+                    yakalananDugme.Content = L.T("Ctrl, Alt veya Win ekleyin", "Add Ctrl, Alt or Win");
                     return;
                 }
                 int vk = KeyInterop.VirtualKeyFromKey(tus);
@@ -311,7 +311,7 @@ namespace K55Kontrol
             if ((k.Degistirici & Kisayol.Shift) != 0) parcalar.Add("Shift");
             if ((k.Degistirici & Kisayol.Win) != 0) parcalar.Add("Win");
             if (k.Tus != 0) parcalar.Add(TusAdi(KeyInterop.KeyFromVirtualKey(k.Tus)));
-            if (parcalar.Count == 0) return "Atanmamış";
+            if (parcalar.Count == 0) return L.T("Atanmamış", "Not assigned");
             return string.Join(" + ", parcalar);
         }
 
@@ -325,7 +325,7 @@ namespace K55Kontrol
                 case Key.Down: return "↓";
                 case Key.PageUp: return "Page Up";
                 case Key.PageDown: return "Page Down";
-                case Key.Space: return "Boşluk";
+                case Key.Space: return L.T("Boşluk", "Space");
                 case Key.Return: return "Enter";
                 case Key.Back: return "Backspace";
                 case Key.Add: return "Num +";

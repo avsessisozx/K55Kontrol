@@ -23,27 +23,27 @@ namespace K55Kontrol
 
         private static readonly EfektBilgisi[] EfektListesi =
         {
-            new EfektBilgisi { Mod = Mod.Sabit, Ad = "Sabit renk", Aciklama = "Tüm klavye tek bir renkte.",
+            new EfektBilgisi { Mod = Mod.Sabit, Ad = L.T("Sabit renk", "Static color"), Aciklama = L.T("Tüm klavye tek bir renkte.", "The whole keyboard in one color."),
                 Onizleme = Duz("#FF3B3B") },
-            new EfektBilgisi { Mod = Mod.Bolgeler, Ad = "Bölge renkleri", Aciklama = "Her bölgeye ayrı renk verin.",
+            new EfektBilgisi { Mod = Mod.Bolgeler, Ad = L.T("Bölge renkleri", "Zone colors"), Aciklama = L.T("Her bölgeye ayrı renk verin.", "Give each zone its own color."),
                 Onizleme = Seritler("#FF3B3B", "#FF9A1F", "#FFE11F", "#2EE66B", "#1FA8FF", "#B03BFF") },
-            new EfektBilgisi { Mod = Mod.Nefes, Ad = "Nefes", Aciklama = "Renk yavaşça yanıp söner.",
+            new EfektBilgisi { Mod = Mod.Nefes, Ad = L.T("Nefes", "Breathing"), Aciklama = L.T("Renk yavaşça yanıp söner.", "The color slowly fades in and out."),
                 Onizleme = Gecis(0, "#2A0C12", "#FF3B5C", "#2A0C12") },
-            new EfektBilgisi { Mod = Mod.RenkDongusu, Ad = "Renk döngüsü", Aciklama = "Tüm renkler sırayla gelir.",
+            new EfektBilgisi { Mod = Mod.RenkDongusu, Ad = L.T("Renk döngüsü", "Color cycle"), Aciklama = L.T("Tüm renkler sırayla gelir.", "All colors in turn."),
                 Onizleme = Gecis(0, "#FF3B3B", "#FFE11F", "#2EE66B", "#1FA8FF", "#B03BFF") },
-            new EfektBilgisi { Mod = Mod.GokkusagiDalgasi, Ad = "Gökkuşağı dalgası", Aciklama = "Renkler soldan sağa akar.",
+            new EfektBilgisi { Mod = Mod.GokkusagiDalgasi, Ad = L.T("Gökkuşağı dalgası", "Rainbow wave"), Aciklama = L.T("Renkler soldan sağa akar.", "Colors flow from left to right."),
                 Onizleme = Gecis(1, "#FF3B3B", "#FFE11F", "#2EE66B", "#1FA8FF", "#B03BFF", "#FF3B3B") },
-            new EfektBilgisi { Mod = Mod.Muzik, Ad = "Müzik", Aciklama = "Çalan sese göre bölgeler yanar.",
+            new EfektBilgisi { Mod = Mod.Muzik, Ad = L.T("Müzik", "Music"), Aciklama = L.T("Çalan sese göre bölgeler yanar.", "Zones light up with the playing sound."),
                 Onizleme = Seritler("#1A2350", "#3B5BFF", "#7A5CFF", "#C64CFF", "#3B5BFF", "#1A2350") },
-            new EfektBilgisi { Mod = Mod.Ekran, Ad = "Ekran rengi", Aciklama = "Ekrandaki renkler klavyeye yansır.",
+            new EfektBilgisi { Mod = Mod.Ekran, Ad = L.T("Ekran rengi", "Screen color"), Aciklama = L.T("Ekrandaki renkler klavyeye yansır.", "Screen colors are mirrored on the keyboard."),
                 Onizleme = Gecis(0, "#1F6FEB", "#2EC4B6", "#F4A261", "#E76F51") },
-            new EfektBilgisi { Mod = Mod.TusTepkisi, Ad = "Tuşa tepki", Aciklama = "Basılan tuşun bölgesi parlar.",
+            new EfektBilgisi { Mod = Mod.TusTepkisi, Ad = L.T("Tuşa tepki", "Reactive typing"), Aciklama = L.T("Basılan tuşun bölgesi parlar.", "The zone of the pressed key lights up."),
                 Onizleme = Gecis(0, "#3A0A12", "#3A0A12", "#FFFFFF", "#3A0A12", "#3A0A12") },
-            new EfektBilgisi { Mod = Mod.Gosterge, Ad = "Sistem göstergesi", Aciklama = "CPU, RAM ya da sıcaklık çubuğu.",
+            new EfektBilgisi { Mod = Mod.Gosterge, Ad = L.T("Sistem göstergesi", "System meter"), Aciklama = L.T("CPU, RAM ya da sıcaklık çubuğu.", "A CPU, RAM or temperature bar."),
                 Onizleme = Seritler("#00E65A", "#80D52D", "#FFC800", "#FF7D18", "#1A1C22", "#1A1C22") },
-            new EfektBilgisi { Mod = Mod.Kapali, Ad = "Kapalı", Aciklama = "Tüm ışıklar söner.",
+            new EfektBilgisi { Mod = Mod.Kapali, Ad = L.T("Kapalı", "Off"), Aciklama = L.T("Tüm ışıklar söner.", "All lights off."),
                 Onizleme = Duz("#0B0C10") },
-            new EfektBilgisi { Mod = Mod.Donanim, Ad = "Klavyenin kendi modu", Aciklama = "Kontrol klavyenin hafızasına bırakılır.",
+            new EfektBilgisi { Mod = Mod.Donanim, Ad = L.T("Klavyenin kendi modu", "Keyboard's own mode"), Aciklama = L.T("Kontrol klavyenin hafızasına bırakılır.", "Control is left to the keyboard's memory."),
                 Onizleme = Gecis(1, "#2B303B", "#4A5162", "#2B303B") },
         };
 
@@ -65,6 +65,7 @@ namespace K55Kontrol
         public AnaPencere()
         {
             InitializeComponent();
+            L.Cevir(this);
 
             BaslikCubugunuKur();
             MenuyuKur();
@@ -152,11 +153,11 @@ namespace K55Kontrol
         {
             bool bagli = Ana.Motor.Bagli;
             DurumNoktasi.Fill = (Brush)FindResource(bagli ? "Basari" : "Tehlike");
-            DurumYazisi.Text = bagli ? "Klavye bağlı" : "Klavye bulunamadı";
+            DurumYazisi.Text = bagli ? L.T("Klavye bağlı", "Keyboard connected") : L.T("Klavye bulunamadı", "Keyboard not found");
             Profil etkin = Ana.EtkinProfil;
-            EtkinProfilYazisi.Text = Ana.KarartmaNedeni != null ? "Işıklar geçici olarak kapalı"
-                : "Profil: " + etkin.Ad + (Ana.OtomatikProfil != null ? " (otomatik)" : "");
-            CihazBilgisi.Text = bagli ? "Cihaz: Corsair K55 RGB PRO (USB 1B1C:1BA4) bağlı." : "Cihaz: bağlı değil. Takıldığında otomatik olarak bulunur.";
+            EtkinProfilYazisi.Text = Ana.KarartmaNedeni != null ? L.T("Işıklar geçici olarak kapalı", "Lights temporarily off")
+                : L.T("Profil: ", "Profile: ") + etkin.Ad + (Ana.OtomatikProfil != null ? L.T(" (otomatik)", " (automatic)") : "");
+            CihazBilgisi.Text = bagli ? L.T("Cihaz: Corsair K55 RGB PRO (USB 1B1C:1BA4) bağlı.", "Device: Corsair K55 RGB PRO (USB 1B1C:1BA4) connected.") : L.T("Cihaz: bağlı değil. Takıldığında otomatik olarak bulunur.", "Device: not connected. It is found automatically when plugged in.");
 
             AydinlatmayiYukle();
             if (SayfaProfiller.IsVisible) ProfilListesiniYenile(false);
@@ -166,7 +167,7 @@ namespace K55Kontrol
         {
             bool acik = Process.GetProcessesByName("iCUE").Length > 0;
             IcueUyarisi.Visibility = acik ? Visibility.Visible : Visibility.Collapsed;
-            IcueDurumu.Text = acik ? "iCUE şu anda çalışıyor." : "iCUE çalışmıyor. Klavye tamamen K55 Kontrol'de.";
+            IcueDurumu.Text = acik ? L.T("iCUE şu anda çalışıyor.", "iCUE is running now.") : L.T("iCUE çalışmıyor. Klavye tamamen K55 Kontrol'de.", "iCUE is not running. K55 Kontrol fully controls the keyboard.");
             IcueDurumu.Foreground = (Brush)FindResource(acik ? "Uyari" : "Basari");
             IcueKapatDugmesi.IsEnabled = acik;
         }
@@ -176,7 +177,7 @@ namespace K55Kontrol
             foreach (Process p in Process.GetProcessesByName("iCUE"))
             {
                 try { p.Kill(); p.WaitForExit(3000); }
-                catch (Exception ex) { MessageBox.Show(this, "iCUE kapatılamadı:\n" + ex.Message, "K55 Kontrol"); }
+                catch (Exception ex) { MessageBox.Show(this, L.T("iCUE kapatılamadı:\n", "Could not close iCUE:\n") + ex.Message, "K55 Kontrol"); }
             }
             IcueDenetle();
             Ana.Motor.Guncelle();
@@ -282,7 +283,7 @@ namespace K55Kontrol
                 string neden = Ana.OtomatikNeden;
                 OtomatikBandi.Visibility = neden != null ? Visibility.Visible : Visibility.Collapsed;
                 if (neden != null)
-                    OtomatikYazisi.Text = neden + " Başka bir profil seçerseniz bu durum bitene kadar sizin seçiminiz kullanılır.";
+                    OtomatikYazisi.Text = neden + L.T(" Başka bir profil seçerseniz bu durum bitene kadar sizin seçiminiz kullanılır.", " If you choose another profile, your choice is used until this ends.");
 
                 string karartma = Ana.KarartmaNedeni;
                 KarartmaBandi.Visibility = karartma != null ? Visibility.Visible : Visibility.Collapsed;
@@ -309,14 +310,14 @@ namespace K55Kontrol
                 if (p.Mod == Mod.Gosterge) GostergeyiYukle(p);
                 ParlaklikCubugu.IsEnabled = p.Mod != Mod.Donanim && p.Mod != Mod.Kapali;
                 HizCubugu.IsEnabled = Efektler.Animasyonlu(p.Mod) && p.Mod != Mod.Gosterge;
-                HizBasligi.Text = p.Mod == Mod.Muzik ? "HASSASİYET" : p.Mod == Mod.Ekran ? "TEPKİ HIZI"
-                    : tepki ? "SÖNME HIZI" : "EFEKT HIZI";
+                HizBasligi.Text = p.Mod == Mod.Muzik ? L.T("HASSASİYET", "SENSITIVITY") : p.Mod == Mod.Ekran ? L.T("TEPKİ HIZI", "RESPONSE SPEED")
+                    : tepki ? L.T("SÖNME HIZI", "FADE SPEED") : L.T("EFEKT HIZI", "EFFECT SPEED");
                 Onizleme.BolgeSecimi = bolgeli;
                 Onizleme.SeciliBolge = bolgeli ? seciliBolge : -1;
 
                 if (bolgeli)
                 {
-                    RenkBasligi.Text = "BÖLGE " + (seciliBolge + 1) + " RENGİ";
+                    RenkBasligi.Text = L.T("BÖLGE ", "ZONE ") + (seciliBolge + 1) + L.T(" RENGİ", " COLOR");
                     Secici.Renk = p.BolgeRenkleri[seciliBolge];
                     for (int i = 0; i < K55.BolgeSayisi; i++)
                     {
@@ -330,12 +331,12 @@ namespace K55Kontrol
                 else if (tepki)
                 {
                     bool tepkiRengi = TepkiRengiSecimi.IsChecked == true;
-                    RenkBasligi.Text = tepkiRengi ? "TEPKİ RENGİ" : "TABAN RENGİ";
+                    RenkBasligi.Text = tepkiRengi ? L.T("TEPKİ RENGİ", "REACTION COLOR") : L.T("TABAN RENGİ", "BASE COLOR");
                     Secici.Renk = tepkiRengi ? p.IkinciRenk : p.AnaRenk;
                 }
                 else if (renkli)
                 {
-                    RenkBasligi.Text = "RENK";
+                    RenkBasligi.Text = L.T("RENK", "COLOR");
                     Secici.Renk = p.AnaRenk;
                 }
 
@@ -343,22 +344,22 @@ namespace K55Kontrol
                 {
                     case Mod.RenkDongusu:
                     case Mod.GokkusagiDalgasi:
-                        ModBilgisi.Text = "Bu efekt tüm renkleri kendisi kullanır. Hızı yukarıdan ayarlayabilirsiniz.";
+                        ModBilgisi.Text = L.T("Bu efekt tüm renkleri kendisi kullanır. Hızı yukarıdan ayarlayabilirsiniz.", "This effect uses all colors by itself. Set the speed above.");
                         break;
                     case Mod.Kapali:
-                        ModBilgisi.Text = "Klavyenin ışıkları kapalı.";
+                        ModBilgisi.Text = L.T("Klavyenin ışıkları kapalı.", "The keyboard lights are off.");
                         break;
                     case Mod.Donanim:
-                        ModBilgisi.Text = "Aydınlatma klavyenin kendi hafızasındaki moda bırakılır. Bu modda renk ve parlaklık klavyenin kendi tuş kombinasyonlarıyla değiştirilir.";
+                        ModBilgisi.Text = L.T("Aydınlatma klavyenin kendi hafızasındaki moda bırakılır. Bu modda renk ve parlaklık klavyenin kendi tuş kombinasyonlarıyla değiştirilir.", "Lighting is left to the mode stored in the keyboard. In this mode color and brightness are changed with the keyboard's own key combinations.");
                         break;
                     case Mod.Muzik:
-                        ModBilgisi.Text = "Bilgisayardan çıkan sesi dinler; mikrofon kullanılmaz. Soldaki bölgeler basa, sağdakiler tiz seslere tepki verir.";
+                        ModBilgisi.Text = L.T("Bilgisayardan çıkan sesi dinler; mikrofon kullanılmaz. Soldaki bölgeler basa, sağdakiler tiz seslere tepki verir.", "Listens to the PC's sound output; no microphone is used. Left zones react to bass, right zones to treble.");
                         break;
                     case Mod.Ekran:
-                        ModBilgisi.Text = "Ana ekran 5 dikey şeride bölünür; her şeridin rengi klavyede aynı konumdaki bölgeye yansır. Ekran görüntüsü kaydedilmez. Tam ekran çalışan bazı oyunlarda siyah kalabilir.";
+                        ModBilgisi.Text = L.T("Ana ekran 5 dikey şeride bölünür; her şeridin rengi klavyede aynı konumdaki bölgeye yansır. Ekran görüntüsü kaydedilmez. Tam ekran çalışan bazı oyunlarda siyah kalabilir.", "The main screen is split into 5 vertical strips; each strip's color goes to the matching keyboard zone. Nothing is recorded. Some fullscreen games may stay black.");
                         break;
                     case Mod.TusTepkisi:
-                        ModBilgisi.Text = "Bastığınız tuşun bulunduğu bölge tepki rengiyle parlayıp taban rengine döner. Tuşlar kaydedilmez; yalnızca hangi bölgede olduğu kullanılır.";
+                        ModBilgisi.Text = L.T("Bastığınız tuşun bulunduğu bölge tepki rengiyle parlayıp taban rengine döner. Tuşlar kaydedilmez; yalnızca hangi bölgede olduğu kullanılır.", "The zone of the key you press flashes the reaction color and returns to the base color. Keys are not recorded; only their zone is used.");
                         break;
                     default:
                         ModBilgisi.Text = "";
@@ -397,7 +398,7 @@ namespace K55Kontrol
         {
             YeniProfilDugmesi.Click += delegate
             {
-                Profil p = new Profil { Ad = Ayar.BosAd("Yeni profil") };
+                Profil p = new Profil { Ad = Ayar.BosAd(L.T("Yeni profil", "New profile")) };
                 Ayar.Profiller.Add(p);
                 duzenlenen = p;
                 Ana.ProfillerDegisti();
@@ -407,7 +408,7 @@ namespace K55Kontrol
             };
             CogaltDugmesi.Click += delegate
             {
-                Profil p = duzenlenen.Kopyala(Ayar.BosAd(duzenlenen.Ad + " kopya"));
+                Profil p = duzenlenen.Kopyala(Ayar.BosAd(duzenlenen.Ad + L.T(" kopya", " copy")));
                 Ayar.Profiller.Insert(Ayar.Profiller.IndexOf(duzenlenen) + 1, p);
                 duzenlenen = p;
                 Ana.ProfillerDegisti();
@@ -416,7 +417,7 @@ namespace K55Kontrol
             SilDugmesi.Click += delegate
             {
                 if (Ayar.Profiller.Count <= 1) return;
-                if (MessageBox.Show(this, "“" + duzenlenen.Ad + "” profili silinsin mi?", "Profili sil",
+                if (MessageBox.Show(this, "“" + duzenlenen.Ad + L.T("” profili silinsin mi?", "” — delete this profile?"), L.T("Profili sil", "Delete profile"),
                         MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                     return;
                 bool seciliydi = duzenlenen == Ayar.SeciliProfil;
@@ -449,7 +450,7 @@ namespace K55Kontrol
             UygulamaEkleDugmesi.Click += delegate { UygulamaEkle(UygulamaKutusu.Text); UygulamaKutusu.Clear(); };
             GozatDugmesi.Click += delegate
             {
-                var d = new Microsoft.Win32.OpenFileDialog { Filter = "Programlar (*.exe)|*.exe", Title = "Program seçin" };
+                var d = new Microsoft.Win32.OpenFileDialog { Filter = L.T("Programlar (*.exe)|*.exe", "Programs (*.exe)|*.exe"), Title = L.T("Program seçin", "Choose a program") };
                 if (d.ShowDialog(this) == true) UygulamaEkle(Path.GetFileName(d.FileName));
             };
             YenileDugmesi.Click += delegate { AcikProgramlariYenile(); };
@@ -463,7 +464,7 @@ namespace K55Kontrol
             if (ad.Length == 0 || (ayni != null && ayni != duzenlenen))
             {
                 if (ad.Length > 0)
-                    MessageBox.Show(this, "“" + ad + "” adında bir profil zaten var.", "K55 Kontrol");
+                    MessageBox.Show(this, "“" + ad + L.T("” adında bir profil zaten var.", "” — a profile with this name already exists."), "K55 Kontrol");
                 ProfilAdiKutusu.Text = duzenlenen.Ad;
                 return;
             }
@@ -493,7 +494,7 @@ namespace K55Kontrol
             {
                 Profil secilen = p;
                 string alt = EfektAdi(p.Mod);
-                if (p.Uygulamalar.Count > 0) alt += " · " + p.Uygulamalar.Count + " program";
+                if (p.Uygulamalar.Count > 0) alt += " · " + p.Uygulamalar.Count + L.T(" program", " program(s)");
 
                 StackPanel icerik = new StackPanel();
                 Grid ust = new Grid();
@@ -538,7 +539,7 @@ namespace K55Kontrol
                 {
                     Content = "", FontFamily = (FontFamily)FindResource("Simgeler"), FontSize = 9,
                     Style = (Style)FindResource("BaslikDugmesi"), Width = 22, Height = 22, Margin = new Thickness(6, 0, -4, 0),
-                    ToolTip = "Kaldır"
+                    ToolTip = L.T("Kaldır", "Remove")
                 };
                 sil.Click += delegate
                 {
@@ -601,7 +602,7 @@ namespace K55Kontrol
             BaslangicAnahtari.Click += delegate
             {
                 try { Ayarlar.WindowsIleBaslat = BaslangicAnahtari.IsChecked == true; }
-                catch (Exception ex) { MessageBox.Show(this, "Başlangıç ayarı değiştirilemedi:\n" + ex.Message, "K55 Kontrol"); }
+                catch (Exception ex) { MessageBox.Show(this, L.T("Başlangıç ayarı değiştirilemedi:\n", "Could not change the startup setting:\n") + ex.Message, "K55 Kontrol"); }
                 AyarlariYukle();
             };
             TepsiAnahtari.Click += delegate { Ayar.TepsiyeKucult = TepsiAnahtari.IsChecked == true; Ana.Degisti(); };
